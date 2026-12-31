@@ -1,0 +1,17 @@
+{
+  "name": "ui-motion-craft",
+  "version": "2.0.0",
+  "license": "MIT",
+  "description": "Design, build, and audit accessible UI motion and micro-interactions: 41 patterns, tested CSS and JavaScript recipes, and a motion scanner.",
+  "author": { "name": "SolimanAnas", "url": "https://github.com/SolimanAnas" },
+  "homepage": "https://github.com/SolimanAnas/UI-Motion-Craft-skill",
+  "repository": "https://github.com/SolimanAnas/UI-Motion-Craft-skill",
+  "keywords": [
+    "ui-animation",
+    "micro-interactions",
+    "motion-design",
+    "accessibility",
+    "ux-audit",
+    "rtl"
+  ]
+}

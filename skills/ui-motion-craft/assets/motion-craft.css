@@ -1,0 +1,377 @@
+/*
+ * UI Motion Craft: starter recipes for patterns 01–10.
+ * Copy the parts you need and rename them. Set --mc-* colors from your theme.
+ * Set --motion-scale to 4 while reviewing to see everything in slow motion.
+ */
+
+:root {
+  --motion-scale: 1;
+  --motion-press: calc(110ms * var(--motion-scale));
+  --motion-fast: calc(160ms * var(--motion-scale));
+  --motion-state: calc(220ms * var(--motion-scale));
+  --motion-panel: calc(280ms * var(--motion-scale));
+  --motion-exit: calc(150ms * var(--motion-scale));
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-spring: linear(
+    0,
+    0.21 9%,
+    0.62 21%,
+    0.92 33%,
+    1.04 44%,
+    1.06 53%,
+    1.02 71%,
+    1
+  );
+
+  --mc-accent: #1d4ed8;
+  --mc-on-accent: #fff;
+  --mc-surface: #fff;
+  --mc-track: #64748b;
+  --mc-text: #172033;
+  --mc-danger: #b91c1c;
+}
+
+/* 01 Toggle squash: <input type="checkbox" role="switch" class="mc-switch"> */
+.mc-switch {
+  --size: 1.75rem;
+  --travel: var(--size);
+  appearance: none;
+  box-sizing: content-box;
+  flex: none;
+  inline-size: calc(var(--size) * 2);
+  block-size: var(--size);
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mc-track);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) linear;
+}
+.mc-switch:dir(rtl) {
+  --travel: calc(var(--size) * -1);
+}
+.mc-switch::before {
+  content: "";
+  display: block;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: inherit;
+  background: var(--mc-surface);
+  transition:
+    translate var(--motion-state) var(--motion-spring),
+    scale var(--motion-press) var(--motion-ease);
+}
+.mc-switch:checked {
+  background: var(--mc-accent);
+}
+.mc-switch:checked::before {
+  translate: var(--travel);
+}
+.mc-switch:active:not(:disabled)::before {
+  scale: 1.08 0.92;
+}
+.mc-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 02 Hold to confirm: button > .mc-hold-fill + label. JS: holdToConfirm */
+.mc-hold {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.mc-hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--mc-danger);
+  opacity: 0.25;
+  transform: scaleX(var(--hold, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.mc-hold:dir(rtl) .mc-hold-fill {
+  transform-origin: right;
+}
+.mc-hold[data-state="ready"] .mc-hold-fill {
+  opacity: 0.45;
+}
+.mc-hold:not([data-state]) .mc-hold-fill {
+  transition: transform var(--motion-exit) var(--motion-ease);
+}
+
+/* 03 Magnetic button: the button stays still, .mc-magnetic-face moves. */
+.mc-magnetic-face {
+  display: inline-block;
+  translate: var(--pull-x, 0) var(--pull-y, 0);
+  transition: translate var(--motion-fast) var(--motion-ease);
+}
+
+/* 04 Gliding pill: radios inside a group, plus one decorative .mc-pill */
+.mc-segmented {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+.mc-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mc-accent);
+  /* Clipping a full-size layer moves the pill without layout or distortion. */
+  clip-path: inset(
+    var(--pill-top, 0) var(--pill-right, 0) var(--pill-bottom, 0)
+      var(--pill-left, 0) round var(--pill-radius, 999px)
+  );
+  visibility: hidden;
+}
+.mc-segmented[data-ready] .mc-pill {
+  visibility: visible;
+}
+.mc-segmented[data-animate] .mc-pill {
+  transition: clip-path var(--motion-state) var(--motion-ease);
+}
+.mc-segmented label {
+  position: relative;
+  cursor: pointer;
+  transition: color var(--motion-fast) linear;
+}
+.mc-segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mc-segmented label:has(:checked) {
+  color: var(--mc-on-accent);
+}
+.mc-segmented label:has(:focus-visible) {
+  outline: 3px solid var(--mc-text);
+  outline-offset: 2px;
+}
+
+/* 05 Skeleton handoff: both layers share one grid cell, so nothing shifts. */
+.mc-handoff {
+  display: grid;
+}
+.mc-handoff > * {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  transition: opacity var(--motion-state) linear;
+}
+.mc-handoff[aria-busy="true"] > .mc-content,
+.mc-handoff:not([aria-busy="true"]) > .mc-skeleton {
+  opacity: 0;
+  visibility: hidden;
+}
+.mc-handoff:not([aria-busy="true"]) > .mc-skeleton {
+  transition:
+    opacity var(--motion-state) linear,
+    visibility 0s var(--motion-state);
+}
+
+/* 06 Button-to-progress: labels share one cell, so the size never changes. */
+.mc-action {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mc-action > [data-label] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity var(--motion-fast) linear,
+    transform var(--motion-state) var(--motion-ease);
+}
+.mc-action[data-state="idle"] > [data-label="idle"],
+.mc-action[data-state="pending"] > [data-label="pending"],
+.mc-action[data-state="success"] > [data-label="success"],
+.mc-action[data-state="error"] > [data-label="error"] {
+  opacity: 1;
+  transform: none;
+}
+.mc-action-bar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentcolor;
+  opacity: 0;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  transition:
+    transform var(--motion-fast) linear,
+    opacity var(--motion-fast) linear;
+}
+.mc-action:dir(rtl) .mc-action-bar {
+  transform-origin: right;
+}
+.mc-action[data-state="pending"] .mc-action-bar {
+  opacity: 0.25;
+}
+.mc-action[aria-disabled="true"] {
+  cursor: progress;
+}
+
+/* 07 Origin-aware menu: a native popover. JS: anchorPopover sets the origin. */
+.mc-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  opacity: 0;
+  scale: 0.96;
+  transform-origin: var(--origin, top left);
+  transition:
+    opacity var(--motion-exit) var(--motion-ease-in),
+    scale var(--motion-exit) var(--motion-ease-in),
+    overlay var(--motion-exit) allow-discrete,
+    display var(--motion-exit) allow-discrete;
+}
+.mc-popover:popover-open {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--motion-state);
+  transition-timing-function: var(--motion-ease);
+}
+@starting-style {
+  .mc-popover:popover-open {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* 08 Search expand: the field has a reserved place and is revealed by a clip. */
+.mc-search {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+.mc-search-field {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(100%, 22rem);
+  clip-path: inset(0 0 0 calc(100% - 2.75rem) round 999px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    clip-path var(--motion-exit) var(--motion-ease-in),
+    opacity var(--motion-exit) linear,
+    visibility 0s var(--motion-exit);
+}
+.mc-search:dir(rtl) .mc-search-field {
+  clip-path: inset(0 calc(100% - 2.75rem) 0 0 round 999px);
+}
+.mc-search[data-open] .mc-search-field,
+.mc-search[data-open]:dir(rtl) .mc-search-field {
+  clip-path: inset(0 0 0 0 round 999px);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    clip-path var(--motion-panel) var(--motion-ease),
+    opacity var(--motion-press) linear,
+    visibility 0s;
+}
+
+/* 09 Velocity tilt: a native range with a decorative value bubble. */
+.mc-slider {
+  --thumb: 1.5rem;
+  position: relative;
+  padding-block-start: 2.75rem;
+}
+.mc-slider input {
+  inline-size: 100%;
+  margin: 0;
+}
+.mc-slider-bubble {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(
+    var(--thumb) / 2 + (100% - var(--thumb)) * var(--ratio, 0)
+  );
+  pointer-events: none;
+  translate: -50%;
+  rotate: var(--lean, 0deg);
+  transform-origin: 50% 100%;
+}
+.mc-slider-bubble:dir(rtl) {
+  translate: 50%;
+}
+
+/*
+ * 10 Liquid heart: button[aria-pressed] > svg with .mc-heart-fill.
+ * Add data-celebrate in the click handler, so saved items stay still on load.
+ */
+.mc-heart svg {
+  display: block;
+  overflow: visible;
+}
+.mc-heart-fill {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--motion-exit) var(--motion-ease);
+}
+.mc-heart[aria-pressed="true"] .mc-heart-fill {
+  clip-path: inset(0);
+  transition: clip-path var(--motion-panel) var(--motion-ease);
+}
+.mc-heart[aria-pressed="true"][data-celebrate] svg {
+  animation: mc-settle calc(var(--motion-panel) * 1.3) var(--motion-ease);
+}
+@keyframes mc-settle {
+  35% {
+    scale: 1.12 0.88;
+  }
+  70% {
+    scale: 0.96 1.05;
+  }
+}
+
+/* Same states and feedback, without travel, scaling, or tilt. */
+@media (prefers-reduced-motion: reduce) {
+  .mc-switch::before,
+  .mc-magnetic-face,
+  .mc-segmented[data-animate] .mc-pill,
+  .mc-heart .mc-heart-fill,
+  .mc-heart[aria-pressed="true"] .mc-heart-fill {
+    transition: none;
+  }
+  .mc-switch:active:not(:disabled)::before {
+    scale: none;
+  }
+  .mc-magnetic-face {
+    translate: none;
+  }
+  .mc-action > [data-label] {
+    transform: none;
+    transition: opacity var(--motion-fast) linear;
+  }
+  .mc-popover {
+    scale: 1;
+  }
+  @starting-style {
+    .mc-popover:popover-open {
+      scale: 1;
+    }
+  }
+  .mc-search .mc-search-field,
+  .mc-search:dir(rtl) .mc-search-field,
+  .mc-search[data-open] .mc-search-field,
+  .mc-search[data-open]:dir(rtl) .mc-search-field {
+    clip-path: none;
+    transition:
+      opacity var(--motion-fast) linear,
+      visibility 0s;
+  }
+  .mc-slider-bubble {
+    rotate: none;
+  }
+  .mc-heart[aria-pressed="true"][data-celebrate] svg {
+    animation: none;
+  }
+}

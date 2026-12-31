@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Motion Craft: UI animation skill for AI coding agents</title>
+    <meta
+      name="description"
+      content="An agent skill for accessible UI animation and micro-interactions. Try ten live patterns, then install it in Claude Code, Codex, or Cursor."
+    />
+    <link
+      rel="canonical"
+      href="https://solimananas.github.io/UI-Motion-Craft-skill/"
+    />
+    <meta name="theme-color" content="#a9dcef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UI Motion Craft" />
+    <meta
+      property="og:title"
+      content="UI Motion Craft: UI animation skill for AI coding agents"
+    />
+    <meta
+      property="og:description"
+      content="Try ten accessible interface patterns in slow motion, then teach them to your coding agent."
+    />
+    <meta
+      property="og:url"
+      content="https://solimananas.github.io/UI-Motion-Craft-skill/"
+    />
+    <meta
+      property="og:image"
+      content="https://solimananas.github.io/UI-Motion-Craft-skill/site/social-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A large toggle switch with outlines showing each position of its thumb as it slides."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href=".claude-plugin/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="skills/ui-motion-craft/assets/motion-craft.css"
+    />
+    <link rel="stylesheet" href="site/site.css" />
+    <script type="module" src="site/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "UI Motion Craft",
+        "description": "An agent skill for designing, building, and auditing accessible UI animation and micro-interactions.",
+        "url": "https://solimananas.github.io/UI-Motion-Craft-skill/",
+        "codeRepository": "https://github.com/SolimanAnas/UI-Motion-Craft-skill",
+        "license": "https://opensource.org/license/mit",
+        "programmingLanguage": ["CSS", "JavaScript"],
+        "author": {
+          "@type": "Person",
+          "name": "SolimanAnas",
+          "url": "https://github.com/SolimanAnas"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#patterns">Skip to the patterns</a>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="wordmark">UI Motion Craft</p>
+        <h1>Teach your coding agent UI animation that makes sense</h1>
+        <p class="lead">
+          A skill for Claude Code, Codex, Cursor, and other agents. It covers 41
+          interface patterns, with rules for when to use each one and when to
+          leave things still.
+        </p>
+        <div class="install">
+          <code id="command"
+            >npx skills add SolimanAnas/UI-Motion-Craft-skill</code
+          >
+          <button type="button" id="copy">Copy</button>
+        </div>
+        <p class="visually-hidden" role="status" id="copy-status"></p>
+        <a href="https://github.com/SolimanAnas/UI-Motion-Craft-skill"
+          >View the source on GitHub</a
+        >
+      </div>
+      <div class="hero-toggle">
+        <input
+          type="checkbox"
+          role="switch"
+          class="mc-switch"
+          id="big-switch"
+          aria-label="Example toggle"
+        />
+        <span class="frames" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <section id="patterns" aria-labelledby="patterns-title">
+        <h2 id="patterns-title">Try the ten core patterns</h2>
+        <p class="intro">
+          These run the same code the skill gives your agent. Slow them down to
+          see how each one moves, or tap repeatedly to try to break them.
+        </p>
+
+        <div class="controls">
+          <fieldset class="mc-segmented" id="speed">
+            <legend class="visually-hidden">Playback speed</legend>
+            <span class="mc-pill" aria-hidden="true"></span>
+            <label
+              ><input
+                type="radio"
+                name="speed"
+                value="1"
+                checked
+              />Normal</label
+            >
+            <label><input type="radio" name="speed" value="4" />Slow</label>
+            <label
+              ><input type="radio" name="speed" value="10" />Very slow</label
+            >
+          </fieldset>
+          <label class="direction"
+            ><input
+              type="checkbox"
+              role="switch"
+              class="mc-switch"
+              id="direction"
+            />Right-to-left</label
+          >
+        </div>
+
+        <ul class="patterns">
+          <li>
+            <div>
+              <h3>Toggle squash</h3>
+              <p>
+                The thumb gives under your finger, then settles. The switch
+                itself never changes size.
+              </p>
+            </div>
+            <div class="stage">
+              <label class="setting"
+                >Email me weekly<input
+                  type="checkbox"
+                  role="switch"
+                  class="mc-switch"
+                  checked
+              /></label>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Hold to confirm</h3>
+              <p>
+                Press and hold to clear the list. Letting go early cancels, and
+                a tap or the keyboard opens a normal confirmation.
+              </p>
+            </div>
+            <div class="stage">
+              <button type="button" class="button outline mc-hold" id="hold">
+                <span class="mc-hold-fill" aria-hidden="true"></span>
+                Hold to clear 12 drafts
+              </button>
+              <p class="result" role="status" id="hold-status"></p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Magnetic button</h3>
+              <p>
+                With a mouse, the label leans toward the pointer. The clickable
+                area stays exactly where it was.
+              </p>
+            </div>
+            <div class="stage">
+              <a
+                class="button"
+                id="magnet"
+                href="https://github.com/SolimanAnas/UI-Motion-Craft-skill"
+                ><span class="mc-magnetic-face">Get the skill</span></a
+              >
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Gliding selection pill</h3>
+              <p>
+                One highlight travels between options, so you can see where the
+                selection went.
+              </p>
+            </div>
+            <div class="stage">
+              <fieldset class="mc-segmented" id="period">
+                <legend class="visually-hidden">Period</legend>
+                <span class="mc-pill" aria-hidden="true"></span>
+                <label><input type="radio" name="period" checked />Day</label>
+                <label><input type="radio" name="period" />Week</label>
+                <label><input type="radio" name="period" />Whole year</label>
+              </fieldset>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Skeleton handoff</h3>
+              <p>
+                The placeholder already has the final shape, so nothing jumps
+                when the content arrives.
+              </p>
+            </div>
+            <div class="stage">
+              <div class="mc-handoff article" id="handoff" aria-busy="false">
+                <div class="mc-skeleton" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
+                <div class="mc-content">
+                  <strong>Weekly summary</strong>
+                  <span>You closed 14 tasks across 3 projects.</span>
+                </div>
+              </div>
+              <button type="button" class="button outline" id="reload">
+                Load again
+              </button>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Button-to-progress</h3>
+              <p>
+                The button becomes its own progress bar. This demo simulates the
+                work and fails every third time, so you can see the error too.
+              </p>
+            </div>
+            <div class="stage">
+              <button type="button" class="button mc-action" id="export">
+                <span class="mc-action-bar" aria-hidden="true"></span>
+                <span data-label="idle">Export report</span>
+                <span data-label="pending" aria-hidden="true">Exporting…</span>
+                <span data-label="success" aria-hidden="true">Exported</span>
+                <span data-label="error" aria-hidden="true">Try again</span>
+              </button>
+              <p class="visually-hidden" role="status" id="export-status"></p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Origin-aware menu</h3>
+              <p>
+                The menu grows from the button that opened it, and flips when
+                there is no room below.
+              </p>
+            </div>
+            <div class="stage">
+              <button
+                type="button"
+                class="button outline"
+                id="menu-button"
+                popovertarget="menu"
+              >
+                Share
+              </button>
+              <div popover id="menu" class="mc-popover menu">
+                <button type="button">Copy link</button>
+                <button type="button">Send by email</button>
+                <button type="button">Export as PDF</button>
+              </div>
+              <p class="result" role="status" id="menu-status"></p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Search expand</h3>
+              <p>
+                The field opens from its icon into space already reserved for
+                it. Your text is still there when you reopen it.
+              </p>
+            </div>
+            <div class="stage">
+              <div class="mc-search search" id="search">
+                <button
+                  type="button"
+                  class="round"
+                  data-search-open
+                  aria-label="Open search"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6" />
+                    <path d="m15 15 5 5" />
+                  </svg>
+                </button>
+                <div class="mc-search-field">
+                  <input
+                    type="search"
+                    aria-label="Search projects"
+                    placeholder="Search projects"
+                  />
+                  <button
+                    type="button"
+                    class="round"
+                    data-search-close
+                    aria-label="Close search"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m7 7 10 10M17 7 7 17" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Velocity tilt</h3>
+              <p>
+                Drag quickly and the value leans with your speed. It comes to
+                rest upright when you stop.
+              </p>
+            </div>
+            <div class="stage">
+              <div class="mc-slider" id="slider">
+                <output class="mc-slider-bubble" aria-hidden="true"></output>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="40"
+                  aria-label="Volume"
+                />
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Liquid heart</h3>
+              <p>
+                Saving fills the heart from below with one small settle.
+                Removing it is quick and quiet.
+              </p>
+            </div>
+            <div class="stage">
+              <button
+                type="button"
+                class="mc-heart heart"
+                id="heart"
+                aria-pressed="false"
+                aria-label="Save to favorites"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1Z"
+                  />
+                  <path
+                    class="mc-heart-fill"
+                    d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1Z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ask-title">
+        <h2 id="ask-title">What to ask for</h2>
+        <p class="intro">
+          Once it is installed, describe the problem in your own words. You do
+          not need to name a pattern.
+        </p>
+        <ul class="prompts">
+          <li>
+            “The settings screen feels flat. Polish it without changing how it
+            works.”
+          </li>
+          <li>
+            “Audit the mobile dashboard and tell me the three fixes that matter
+            most.”
+          </li>
+          <li>
+            “This menu animation is janky on my phone. Find out why and fix it.”
+          </li>
+          <li>
+            “Add some life to the landing page, but keep it fast and readable by
+            search engines.”
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions</h2>
+        <details>
+          <summary>What is an agent skill?</summary>
+          <p>
+            A folder of instructions and code that a coding agent reads when a
+            task calls for it. This one loads a short guide first and opens the
+            detailed pages only when they are needed.
+          </p>
+        </details>
+        <details>
+          <summary>Which frameworks does it work with?</summary>
+          <p>
+            Any web project. The recipes are plain CSS and JavaScript, with
+            guidance for React, Motion, Vue, Svelte, Tailwind CSS, PWAs, and
+            Capacitor. It tells the agent to use what your project already has.
+          </p>
+        </details>
+        <details>
+          <summary>Does it handle reduced motion and right-to-left?</summary>
+          <p>
+            Yes. The recipes respect the reduced-motion setting, work from the
+            keyboard, and mirror for Arabic and other right-to-left languages.
+            Turn on right-to-left above to check.
+          </p>
+        </details>
+        <details>
+          <summary>Will animation hurt my SEO?</summary>
+          <p>
+            It can, if it hides content until a script runs or delays the
+            largest element. The skill includes rules for keeping public pages
+            visible, stable, and fast.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        UI Motion Craft by
+        <a href="https://github.com/SolimanAnas">SolimanAnas</a>.
+        <a href="https://github.com/SolimanAnas/UI-Motion-Craft-skill/issues"
+          >Report a problem or suggest a pattern</a
+        >.
+      </p>
+    </footer>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">Clear 12 drafts?</h2>
+        <p>This is a demo, so nothing is deleted.</p>
+        <div class="dialog-actions">
+          <button class="button outline" value="cancel">Keep drafts</button>
+          <button class="button" value="clear">Clear drafts</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ui-motion-craft",
+  "description": "UI motion and micro-interaction skill for coding agents.",
+  "owner": { "name": "SolimanAnas" },
+  "plugins": [
+    {
+      "name": "ui-motion-craft",
+      "source": "./",
+      "description": "Design, build, and audit accessible UI motion and micro-interactions."
+    }
+  ]
+}
