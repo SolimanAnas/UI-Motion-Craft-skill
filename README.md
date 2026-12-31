@@ -1,10 +1,6 @@
 # UI Motion Craft
 
-<p align="center">
-  <img src="site/readme-hero.svg" alt="UI Motion Craft — motion with purpose. An illustrated toggle shows the path from one state to the next." width="100%">
-</p>
-
-**Give your coding agent the judgment and tools to build polished, accessible interfaces.**
+**Motion with purpose. A UI animation skill for your coding agent.**
 
 An open [Agent Skills](https://agentskills.io) package for **any compatible coding agent**, not a framework or a single-vendor plugin. Improve the app you already have, with the stack you already use.
 
@@ -13,6 +9,10 @@ An open [Agent Skills](https://agentskills.io) package for **any compatible codi
   <a href="skills/ui-motion-craft/references/patterns-core.md"><img src="https://img.shields.io/badge/patterns-41-14213d" alt="41 motion patterns"></a>
   <a href="https://github.com/SolimanAnas/UI-Motion-Craft-skill/actions/workflows/ci.yml"><img src="https://github.com/SolimanAnas/UI-Motion-Craft-skill/actions/workflows/ci.yml/badge.svg?branch=main" alt="Continuous integration status"></a>
 </p>
+
+![Six patterns running: a toggle, a sliding selection pill, a skeleton that turns into content, a button that shows export progress, a slider whose value leans as it moves, and a heart that fills](site/patterns.gif)
+
+_Six of the ten core patterns, running at half speed. Try the interactive demo for normal speed, reduced motion and RTL._
 
 [**Quick start**](#quick-start) · [Explore patterns](#explore-the-41-patterns) · [Try the demo](#try-the-demo) · [Audit your project](#audit-your-project)
 
@@ -106,15 +106,6 @@ npx serve .
 ```
 
 Open the local URL printed by the server.
-
-<details>
-<summary><strong>Play the animated preview</strong> (six example interactions)</summary>
-
-![Animated examples of a toggle, gliding selection, skeleton handoff, progress button, velocity tilt and liquid heart](site/patterns.gif)
-
-The preview runs at half speed. Open the interactive demo for user-controlled motion.
-
-</details>
 
 ## Explore the 41 patterns
 
