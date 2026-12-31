@@ -1,6 +1,7 @@
 ---
 name: ui-motion-craft
 description: Design, build, fix, and audit UI motion, micro-interactions, and interface polish for web apps, PWAs, Capacitor apps, dashboards, landing pages, and game menus. Use it whenever the user wants an interface to feel smoother, more premium, more responsive, or less generic or AI-generated, even if they never say "animation". Covers toggles, tabs, menus, modals, bottom sheets, toasts, skeletons and loading states, progress buttons, hover and press feedback, drag and swipe gestures, page transitions, scroll reveals, janky or slow animations, prefers-reduced-motion, RTL and Arabic layouts, UI/UX audits, and landing-page motion that must not hurt SEO or Core Web Vitals. Works with plain CSS and JavaScript, React, Motion (Framer Motion), Vue, Svelte, and Tailwind. Not for backend work, gameplay physics, or video and After Effects animation.
+license: MIT
 ---
 
 # UI Motion Craft
