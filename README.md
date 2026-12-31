@@ -1,159 +1,203 @@
-# UI Motion Craft: UI animation skill for AI coding agents
+# UI Motion Craft
 
-[![MIT license](https://img.shields.io/badge/license-MIT-1b5fa8)](LICENSE)
-[![Works with Agent Skills](https://img.shields.io/badge/works%20with-Agent%20Skills-14213d)](https://agentskills.io)
+<p align="center">
+  <img src="site/readme-hero.svg" alt="UI Motion Craft — motion with purpose. An illustrated toggle shows the path from one state to the next." width="100%">
+</p>
 
-UI Motion Craft teaches Claude Code, Codex, Cursor, and other coding agents to design, build, and audit accessible UI animation and micro-interactions. It works inside your existing app, with the stack you already use.
+**Give your coding agent the judgment and tools to build polished, accessible interfaces.**
 
-![Six patterns running: a toggle, a sliding selection pill, a skeleton that turns into content, a button that shows export progress, a slider whose value leans as it moves, and a heart that fills](site/patterns.gif)
+An open [Agent Skills](https://agentskills.io) package for **any compatible coding agent**, not a framework or a single-vendor plugin. Improve the app you already have, with the stack you already use.
 
-_Six of the ten core patterns, slowed to half speed._
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b5fa8" alt="MIT license"></a>
+  <a href="skills/ui-motion-craft/references/patterns-core.md"><img src="https://img.shields.io/badge/patterns-41-14213d" alt="41 motion patterns"></a>
+  <a href="https://github.com/SolimanAnas/UI-Motion-Craft-skill/actions/workflows/ci.yml"><img src="https://github.com/SolimanAnas/UI-Motion-Craft-skill/actions/workflows/ci.yml/badge.svg?branch=main" alt="Continuous integration status"></a>
+</p>
 
-[Install](#install) | [Use it](#use-it) | [What you get](#what-you-get) | [The 41 patterns](#the-41-patterns) | [Scan a project](#scan-a-project) | [Questions](#questions)
+[**Quick start**](#quick-start) · [Explore patterns](#explore-the-41-patterns) · [Try the demo](#try-the-demo) · [Audit your project](#audit-your-project)
 
-## Install
+## Quick start
+
+Run once from your project directory. Select your coding agent when prompted.
 
 ```sh
 npx skills add SolimanAnas/UI-Motion-Craft-skill
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) finds your coding agent and puts the skill in the right place.
+The [skills CLI](https://github.com/vercel-labs/skills) installs the same skill package for your selected agent. No runtime dependencies are added to your app.
+
+### Works across the agent ecosystem
+
+- **Codex · Cursor · Claude Code**
+- **Antigravity · Gemini CLI · GitHub Copilot**
+- **OpenCode · Windsurf · Cline · Roo Code**
+- And [other supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+Use the interactive command above for any supported agent, or target just one:
+
+```sh
+npx skills add SolimanAnas/UI-Motion-Craft-skill -a codex
+```
+
+Replace `codex` with your agent's [CLI identifier](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), such as `cursor`, `antigravity`, `gemini-cli`, `github-copilot`, `opencode`, or `claude-code`. The CLI currently requires Node.js 22.20 or later. See its documentation for the latest requirements.
+
+To install this skill for every agent supported by the CLI:
+
+```sh
+npx skills add SolimanAnas/UI-Motion-Craft-skill --agent '*' --skill ui-motion-craft
+```
 
 <details>
-<summary>Install as a Claude Code plugin</summary>
+<summary><strong>More installation options</strong></summary>
+
+**Install globally:** append `-g` to the Quick start command for user-wide installation.
+
+**Install manually:** clone the repository and copy the entire [`skills/ui-motion-craft`](skills/ui-motion-craft) folder to your agent's documented skills directory. Common locations include `.agents/skills/` for project skills and `~/.agents/skills/` for user skills; some agents use their own directories. Consult the [agent directory list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+**For Claude Code plugin users:** an optional marketplace installation is also available:
 
 ```text
 /plugin marketplace add SolimanAnas/UI-Motion-Craft-skill
 /plugin install ui-motion-craft@ui-motion-craft
 ```
 
-</details>
-
-<details>
-<summary>Install by hand</summary>
-
-Copy the whole [`skills/ui-motion-craft`](skills/ui-motion-craft) folder into your agent's skills folder. For Claude Code:
-
-```sh
-git clone https://github.com/SolimanAnas/UI-Motion-Craft-skill.git
-mkdir -p ~/.claude/skills
-cp -r UI-Motion-Craft-skill/skills/ui-motion-craft ~/.claude/skills/
-```
-
-Copy the folder and not only `SKILL.md`, because the guide links to the files beside it.
+Always install the whole skill folder, not only `SKILL.md`. Its references, recipes and scanner are part of the skill.
 
 </details>
 
-## Use it
+### Give your agent a task
 
-Describe the problem in your own words. You do not need to name a pattern.
+> Use UI Motion Craft to improve this screen. Keep the existing design system and behavior. Show meaningful feedback, make animations interruptible, respect reduced motion, and test the result at mobile and desktop sizes.
 
-| You want to…           | Try asking                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| Polish a screen        | "The settings screen feels flat. Polish it without changing how it works."            |
-| Get a review           | "Audit the mobile dashboard and tell me the three fixes that matter most."            |
-| Fix slow animation     | "This menu animation is janky on my phone. Find out why and fix it."                  |
-| Improve a landing page | "Add some life to the landing page, but keep it fast and readable by search engines." |
-| Explore an idea        | "Show me a concept for the upload flow before you change any code."                   |
+You can also ask for a read-only audit, a concept first, or a release-readiness check. The skill chooses the appropriate workflow.
 
-An audit changes nothing in your code. For everything else, the agent stays on the screen you named and tells you what it tested and what it could not.
+---
 
 ## What you get
 
-- **Judgment about when to animate.** Frequent actions stay instant. Motion has to show what changed, where it came from, or what happens next.
-- **Working code to start from.** The ten core patterns come as plain CSS and JavaScript with no dependencies. They handle interruption, keyboards, right-to-left layouts, and reduced motion.
-- **A scanner for existing problems.** It finds `transition: all`, animated layout properties, missing reduced-motion support, removed focus outlines, and blocked zoom.
-- **Protection for SEO and Core Web Vitals.** Public pages keep their content visible, stable, and quick to load.
-- **Guidance for your stack.** React, Motion (Framer Motion), Vue, Svelte, Tailwind CSS, View Transitions, PWAs, and Capacitor.
+### 41 motion patterns
 
-## The 41 patterns
+A practical library of micro-interactions with purpose, implementation guidance and pass/fail checks. From selection indicators to loading states and gesture feedback.
 
-Every pattern has rules for building it and a check it must pass.
+### 10 core recipes
 
-| Purpose                 | Patterns                                                                                                    |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------- |
-| State and selection     | Toggle squash, gliding pill, icon morph, active glow, checkbox tick, star rating                            |
-| Loading and results     | Skeleton handoff, button-to-progress, success check, thinking shimmer, toast, copy feedback, upload ring    |
-| Menus and layers        | Origin-aware menu, search expand, fluid menu, bottom sheet, accordion, staged modal                         |
-| Forms                   | Text swap, error nudge, clear dissolve, password strength, floating label                                   |
-| Gestures and continuity | Velocity tilt, card stack, swipe actions, pull-to-refresh, fly to destination, shared element, elastic edge |
-| Preventing accidents    | Hold to confirm                                                                                             |
-| Moments of delight      | Liquid heart, number pop-in, celebration burst                                                              |
-| Showcase and marketing  | Magnetic button, card tilt, hover lift, content reveal, arrow nudge, masked reveal                          |
+Copy-ready, dependency-free CSS and JavaScript recipes for the most useful interactions. Start from working code, then adapt it to your existing design system.
 
-Read the details in [core patterns](skills/ui-motion-craft/references/patterns-core.md) and [extended patterns](skills/ui-motion-craft/references/patterns-extended.md).
+### 1 read-only scanner
 
-To try all ten core patterns yourself, run the demo page from a clone of this repository. It has a slow-motion control and a right-to-left switch.
+Find risky transitions, layout animations, permanent `will-change`, infinite motion, blocked zoom and missing focus or reduced-motion safeguards. Review findings before changing code.
+
+### A quality gate for every change
+
+Test real state, cancellation, keyboard input, RTL, mobile layout, reduced motion, performance and accessibility. Preserve the app's routes, data and behavior.
+
+**Framework guidance:** vanilla CSS/JavaScript, React, Motion, Vue, Svelte, Tailwind CSS, View Transitions, PWA and Capacitor. Public pages also get guidance on SEO and Core Web Vitals.
+
+---
+
+## Try the demo
+
+Explore the ten core interactions with normal or slow motion and an RTL switch. Run the interactive demo locally:
 
 ```sh
+git clone https://github.com/SolimanAnas/UI-Motion-Craft-skill.git
+cd UI-Motion-Craft-skill
 npx serve .
 ```
 
-## Scan a project
+Open the local URL printed by the server.
 
-The scanner also works without an agent. It needs Node 18 or later, only reads local files, and sends nothing anywhere.
+<details>
+<summary><strong>Play the animated preview</strong> (six example interactions)</summary>
+
+![Animated examples of a toggle, gliding selection, skeleton handoff, progress button, velocity tilt and liquid heart](site/patterns.gif)
+
+The preview runs at half speed. Open the interactive demo for user-controlled motion.
+
+</details>
+
+## Explore the 41 patterns
+
+Choose the interaction that solves your problem, not the one that looks most impressive. Each pattern includes its intended use, implementation guidance and a verification gate.
+
+### Core patterns · 01–10
+
+- **State:** toggle squash, gliding selection pill, liquid heart.
+- **Feedback:** skeleton handoff, button-to-progress, hold to confirm.
+- **Navigation:** origin-aware menu, expanding search.
+- **Pointer motion:** magnetic button, velocity tilt.
+
+[Read all core patterns](skills/ui-motion-craft/references/patterns-core.md) · [CSS recipes](skills/ui-motion-craft/assets/motion-craft.css) · [JavaScript recipes](skills/ui-motion-craft/assets/motion-craft.js)
+
+<details>
+<summary><strong>Extended patterns · 11–41</strong></summary>
+
+- **State and selection:** icon morph, active glow, checkbox tick, star rating, number pop-in.
+- **Loading and results:** success check, thinking shimmer, toast, copy feedback, upload ring.
+- **Navigation and layers:** fluid menu, bottom sheet, accordion, staged modal.
+- **Forms:** text swap, error nudge, clear dissolve, password strength, floating label.
+- **Gestures and continuity:** card stack, swipe actions, pull-to-refresh, fly-to-destination, shared element, elastic edge.
+- **Showcase:** card tilt, hover lift, content reveal, arrow nudge, masked reveal, celebration burst.
+
+[Read all extended patterns](skills/ui-motion-craft/references/patterns-extended.md).
+
+</details>
+
+## Audit your project
+
+The scanner works with or without a coding agent. It reads local files only and needs Node.js 18 or later. From the cloned repository:
 
 ```sh
 node skills/ui-motion-craft/scripts/motion-audit.mjs path/to/src
 ```
 
+- `--json` returns machine-readable findings.
+- `--strict` exits with an error when a finding is present, suitable for CI.
+
+Example output:
+
 ```text
-missing-reduced-motion (high): Motion is used, but nothing in the scanned files handles prefers-reduced-motion.
-  src/app.css:1
-
-focus-outline-removed (high): The outline is removed and this file has no :focus-visible replacement.
-  src/app.css:8
-
-transition-all (medium): Name the properties. This also animates layout and unintended changes.
+transition-all (medium): Name the properties.
   src/app.css:2
 ```
 
-| Option     | Effect                                                  |
-| ---------- | ------------------------------------------------------- |
-| `--json`   | Prints machine-readable results                         |
-| `--strict` | Exits with an error if anything is found, for use in CI |
+> [!NOTE]
+> Scanner results are review leads, not verdicts. The heuristic does not resolve the full CSS cascade or prove real-device accessibility or performance. Use a `motion-audit-ignore` comment on or above a deliberately accepted line.
 
-Results are leads to review, not verdicts. The scanner is heuristic; it does not evaluate the full CSS cascade or device behavior. To skip a line, put `motion-audit-ignore` in a comment on it or just above it.
+## Inside the skill
 
-## How it is organized
+One compact entry file loads detailed references only when needed.
 
-The agent reads one short guide first and opens a reference only when the task needs it.
+- [SKILL.md](skills/ui-motion-craft/SKILL.md) — the agent workflow, pattern selection and verification rules.
+- [Motion system](skills/ui-motion-craft/references/motion-system.md) — timing, easing, FLIP and performance.
+- [Design audit](skills/ui-motion-craft/references/design-audit.md) — hierarchy, usability and accessibility.
+- [Platform recipes](skills/ui-motion-craft/references/platform-recipes.md) — framework and platform guidance.
+- [Public-page guidance](skills/ui-motion-craft/references/search-and-loading.md) — SEO and loading safeguards.
+- [Release verification](skills/ui-motion-craft/references/verification.md) — test checklist and honest reporting.
+- [Source notes](skills/ui-motion-craft/references/sources.md) — references and inspiration.
 
-```text
-skills/ui-motion-craft/
-├── SKILL.md                     The guide: when to animate, which pattern, how to check it
-├── references/
-│   ├── patterns-core.md         Patterns 01–10
-│   ├── patterns-extended.md     Patterns 11–41
-│   ├── motion-system.md         Timing, easing, reduced motion, FLIP, performance
-│   ├── platform-recipes.md      Framework and platform recipes
-│   ├── design-audit.md          Visual design, usability, and accessibility review
-│   ├── search-and-loading.md    SEO and loading rules for public pages
-│   ├── verification.md          Testing steps and release checklist
-│   └── sources.md               Where the guidance comes from
-├── assets/                      CSS and JavaScript recipes
-└── scripts/                     The motion scanner
-```
+<details>
+<summary><strong>Questions and troubleshooting</strong></summary>
 
-## Questions
+**Will it redesign my product?** No, unless requested. It respects existing identity, routes, data and functionality.
 
-**Does it add a dependency to my app?** No. The recipes are plain CSS and JavaScript, and the skill tells the agent to use the animation library you already have.
+**Does it support Arabic and RTL?** Yes. The guidance uses real element bounds or logical properties, with checks for long translated labels.
 
-**Will it redesign my product?** Not unless you ask. The skill tells the agent to keep your brand, routes, data, and behavior.
+**Can I use recipes without an agent?** Yes. Copy the relevant [CSS](skills/ui-motion-craft/assets/motion-craft.css) and [JavaScript](skills/ui-motion-craft/assets/motion-craft.js) and adapt them to your project.
 
-**Does it support Arabic and other right-to-left languages?** Yes. Directional patterns measure real positions or use logical properties, and the checks include long Arabic labels.
+**Is every environment tested?** The scanner and recipe regressions run on Node.js 22 and 24 in CI. Browser, assistive technology and physical-device verification remain necessary for the app you ship.
 
-**Can I use the recipes without an agent?** Yes. Copy what you need from [`motion-craft.css`](skills/ui-motion-craft/assets/motion-craft.css) and [`motion-craft.js`](skills/ui-motion-craft/assets/motion-craft.js).
+</details>
 
 ## Contribute
 
-[Open an issue](https://github.com/SolimanAnas/UI-Motion-Craft-skill/issues) to report a problem or suggest a pattern. Before you open a pull request, run:
+Report a problem or suggest a pattern in [Issues](https://github.com/SolimanAnas/UI-Motion-Craft-skill/issues).
 
 ```sh
-node --test tests/*.test.mjs
+npm test
 npx prettier@3.9.6 --check .
 ```
 
-## License
+[MIT license](LICENSE) · Free to use, modify and share, including in commercial projects, with the license notice retained.
 
-[MIT](LICENSE). You can use, change, and share it, including in commercial projects, as long as you keep the license notice.
+<p align="center"><strong>Build motion people can understand, use, and trust.</strong></p>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">UI Motion Craft — Motion with purpose</title>
+  <desc id="desc">A diagram of an animated toggle with traced positions, a selected control, and motion paths on navy and blue animation paper.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#91cee6" stroke-opacity=".12"/>
+    </pattern>
+    <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#a9dcef"/>
+      <stop offset="1" stop-color="#d9f2fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="390" rx="24" fill="#14213d"/>
+  <rect width="1200" height="390" rx="24" fill="url(#grid)"/>
+  <path d="M60 77h30" stroke="#a9dcef" stroke-width="5" stroke-linecap="round"/>
+  <text x="105" y="84" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2.6" fill="#a9dcef">UI MOTION CRAFT</text>
+  <g font-family="Inter, Arial, sans-serif" font-weight="800" fill="#ffffff">
+    <text x="60" y="177" font-size="65">Motion with</text>
+    <text x="60" y="250" font-size="65">purpose.</text>
+  </g>
+  <text x="64" y="305" font-family="Inter, Arial, sans-serif" font-size="24" fill="#c6e7f2">Design. Implement. Audit.</text>
+  <text x="64" y="339" font-family="Inter, Arial, sans-serif" font-size="22" fill="#c6e7f2">One skill. Your agent. Your stack.</text>
+  <g transform="translate(680 48)">
+    <rect width="461" height="294" rx="20" fill="url(#paper)"/>
+    <path d="M24 54H437M24 245H437" stroke="#1b5fa8" stroke-opacity=".22"/>
+    <text x="25" y="35" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.4" fill="#14213d">01 / STATE CHANGE</text>
+    <rect x="48" y="79" width="365" height="135" rx="67.5" fill="#14213d"/>
+    <g fill="none" stroke="#a9dcef" stroke-width="1.8" stroke-opacity=".45">
+      <circle cx="116" cy="146.5" r="55"/>
+      <circle cx="164" cy="146.5" r="55"/>
+      <circle cx="212" cy="146.5" r="55"/>
+      <circle cx="260" cy="146.5" r="55"/>
+      <circle cx="308" cy="146.5" r="55"/>
+    </g>
+    <circle cx="344" cy="146.5" r="55" fill="#ffffff"/>
+    <path d="M324 146.5l13 13 26-28" fill="none" stroke="#1b5fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 232h286m-10-7 10 7-10 7" fill="none" stroke="#1b5fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="25" y="275" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#14213d">41 PATTERNS</text>
+    <text x="436" y="275" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#14213d">10 CORE RECIPES</text>
+  </g>
+</svg>
