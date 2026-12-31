@@ -106,3 +106,51 @@ test("reports missing reduced motion once per project", () => {
 test("the bundled recipes pass their own audit", () => {
   assert.deepEqual(scan(["skills/ui-motion-craft/assets"]).findings, []);
 });
+
+test("flags shorthand with implicit all, including timing functions", () => {
+  assert.deepEqual(rules(".x { transition: 200ms ease; }"), ["transition-all"]);
+  assert.deepEqual(
+    rules(".x { transition: opacity 100ms, 200ms cubic-bezier(.2,.7,.2,1); }"),
+    ["transition-all"],
+  );
+  assert.deepEqual(rules(".x { transition: opacity 100ms; }"), []);
+});
+
+test("will-change auto is not a performance finding", () => {
+  assert.deepEqual(rules(".x { will-change: auto; }"), []);
+  assert.deepEqual(rules(".x { will-change: auto !important; }"), []);
+  assert.deepEqual(rules(".x { will-change: transform; }"), [
+    "permanent-will-change",
+  ]);
+});
+
+test("unrelated focus styles do not hide missing indicators", () => {
+  assert.deepEqual(
+    rules(".x { outline: none; } .y:focus-visible { outline: 2px solid; }"),
+    ["focus-outline-removed"],
+  );
+  assert.deepEqual(
+    rules(
+      ".x:focus { outline: none; } .x:focus-visible { outline: 2px solid; }",
+    ),
+    [],
+  );
+  assert.deepEqual(
+    rules(".x { outline: none; } .x:focus-visible { outline: none; }"),
+    ["focus-outline-removed"],
+  );
+  assert.deepEqual(
+    rules(
+      '<button class="outline-none">A</button><button class="focus-visible:ring">B</button>',
+      ".html",
+    ),
+    ["focus-outline-removed"],
+  );
+  assert.deepEqual(
+    rules(
+      '<button class="outline-none focus-visible:ring">A</button>',
+      ".html",
+    ),
+    [],
+  );
+});

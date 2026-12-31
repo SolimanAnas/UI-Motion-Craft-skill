@@ -39,9 +39,23 @@ export function holdToConfirm(
 
   const reset = () => {
     cancelAnimationFrame(frame);
+    const captured = pointer;
     pointer = null;
+    if (captured !== null && button.hasPointerCapture(captured)) {
+      button.releasePointerCapture(captured);
+    }
     delete button.dataset.state;
     button.style.setProperty("--hold", 0);
+  };
+
+  const inside = ({ clientX, clientY }) => {
+    const box = button.getBoundingClientRect();
+    return (
+      clientX >= box.left &&
+      clientX <= box.right &&
+      clientY >= box.top &&
+      clientY <= box.bottom
+    );
   };
 
   const tick = () => {
@@ -54,8 +68,15 @@ export function holdToConfirm(
   button.addEventListener(
     "pointerdown",
     (event) => {
+      if (
+        !event.isPrimary ||
+        event.button !== 0 ||
+        pointer !== null ||
+        button.disabled ||
+        button.getAttribute("aria-disabled") === "true"
+      )
+        return;
       suppressClick = false;
-      if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
       pointer = event.pointerId;
       startedAt = performance.now();
       button.setPointerCapture(pointer);
@@ -68,13 +89,7 @@ export function holdToConfirm(
     "pointermove",
     (event) => {
       if (event.pointerId !== pointer) return;
-      const box = button.getBoundingClientRect();
-      const inside =
-        event.clientX >= box.left &&
-        event.clientX <= box.right &&
-        event.clientY >= box.top &&
-        event.clientY <= box.bottom;
-      if (!inside) {
+      if (!inside(event)) {
         suppressClick = true;
         reset();
       }
@@ -88,9 +103,13 @@ export function holdToConfirm(
       if (event.pointerId !== pointer) return;
       const held = performance.now() - startedAt;
       // Anything longer than a tap was a hold, so its click must do nothing.
-      suppressClick = held > tapMs;
+      const valid =
+        inside(event) &&
+        !button.disabled &&
+        button.getAttribute("aria-disabled") !== "true";
+      suppressClick = !valid || held > tapMs || held >= holdMs;
       reset();
-      if (held >= holdMs) onConfirm();
+      if (valid && held >= holdMs) onConfirm();
     },
     { signal },
   );
@@ -98,6 +117,8 @@ export function holdToConfirm(
   button.addEventListener(
     "click",
     (event) => {
+      if (button.disabled || button.getAttribute("aria-disabled") === "true")
+        return;
       // detail is 0 for keyboard and assistive-technology clicks.
       if (suppressClick && event.detail !== 0) {
         suppressClick = false;
@@ -109,12 +130,17 @@ export function holdToConfirm(
     { signal },
   );
 
-  const cancel = () => {
-    if (pointer === null) return;
+  const cancel = (event) => {
+    if (
+      pointer === null ||
+      (event?.pointerId != null && event.pointerId !== pointer)
+    )
+      return;
     suppressClick = true;
     reset();
   };
   button.addEventListener("pointercancel", cancel, { signal });
+  button.addEventListener("lostpointercapture", cancel, { signal });
   button.addEventListener("blur", cancel, { signal });
   window.addEventListener("blur", cancel, { signal });
   document.addEventListener("visibilitychange", cancel, { signal });
@@ -247,7 +273,12 @@ export function asyncButton(
   };
 
   const start = async () => {
-    if (run) return;
+    if (
+      run ||
+      button.disabled ||
+      button.getAttribute("aria-disabled") === "true"
+    )
+      return;
     clearTimeout(timer);
     const current = (run = new AbortController());
     // aria-disabled keeps keyboard focus, which disabled would drop.
@@ -279,9 +310,16 @@ export function asyncButton(
 
   return () => {
     clearTimeout(timer);
-    run?.abort();
+    const current = run;
     run = null;
+    current?.abort();
     events.abort();
+    if (current) {
+      button.removeAttribute("aria-disabled");
+      button.style.removeProperty("--progress");
+      show("idle");
+      if (status && !messages.idle) status.textContent = "";
+    }
   };
 }
 

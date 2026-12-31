@@ -45,7 +45,7 @@ export const RULES = {
   ],
   "focus-outline-removed": [
     "high",
-    "The outline is removed and this file has no :focus-visible replacement.",
+    "The outline is removed without a matching :focus-visible outline in this file. Check other styles for an equivalent visible focus indicator.",
   ],
   "transition-all": [
     "medium",
@@ -138,7 +138,22 @@ export function scanText(text, extension) {
     if (kind === "transition" && names) {
       // Drop var(…) and timing functions, whose names can look like properties.
       const plain = value.replace(/[\w-]+\((?:[^()]|\([^()]*\))*\)/g, "");
-      if (/(?<![\w-])all(?![\w-])/.test(plain)) {
+      if (
+        /(?<![\w-])all(?![\w-])/.test(plain) ||
+        (suffix === "" &&
+          !/var\(/.test(value) &&
+          plain.split(",").some((part) => {
+            const tokens = part.trim().split(/\s+/).filter(Boolean);
+            return (
+              tokens.length === 0 ||
+              tokens.every((token) =>
+                /^-?(?:\d*\.)?\d+(?:ms|s)$|^(?:ease(?:-in|-out|-in-out)?|linear|step-start|step-end|normal|allow-discrete)$/.test(
+                  token,
+                ),
+              )
+            );
+          }))
+      ) {
         add("transition-all", match.index);
       }
       if (LAYOUT.test(plain)) add("layout-animation", match.index);
@@ -169,14 +184,62 @@ export function scanText(text, extension) {
       add("scale-from-zero", block.start + match.index);
     }
   }
-  for (const match of css.matchAll(/(?<![\w-])will-change\s*:\s*(?!auto)/g)) {
-    add("permanent-will-change", match.index);
+  for (const match of css.matchAll(/(?<![\w-])will-change\s*:\s*([^;}]+)/g)) {
+    if (
+      !/^(?:auto|initial|inherit|unset|revert(?:-layer)?)(?:\s*!important)?$/i.test(
+        match[1].trim(),
+      )
+    ) {
+      add("permanent-will-change", match.index);
+    }
   }
-  if (!/:focus-visible/.test(css)) {
-    for (const match of css.matchAll(
-      /(?<![\w-])outline\s*:\s*(?:none|0)(?![\w.])/g,
-    )) {
-      add("focus-outline-removed", match.index);
+  // Conservative same-selector check, not a full CSS cascade simulation.
+  const blocks = [];
+  let boundary = 0;
+  let opening = null;
+  for (const brace of css.matchAll(/[{}]/g)) {
+    if (brace[0] === "{") {
+      opening = {
+        selectors: css.slice(boundary, brace.index),
+        offset: brace.index + 1,
+      };
+    } else if (opening) {
+      blocks.push({
+        ...opening,
+        declarations: css.slice(opening.offset, brace.index),
+      });
+      opening = null;
+    }
+    boundary = brace.index + 1;
+  }
+  const selectorKey = (selector) =>
+    selector.replace(/:focus(?:-visible)?\b/g, "").trim();
+  const replacements = new Set();
+  for (const { selectors, declarations } of blocks) {
+    const outline = /(?<![\w-])outline\s*:\s*([^;}]+)/
+      .exec(declarations)?.[1]
+      .trim();
+    if (
+      !outline ||
+      /(?:^|\s)(?:none|0(?:px)?|initial|inherit|unset)(?:\s|$)/i.test(outline)
+    )
+      continue;
+    for (const selector of selectors.split(",")) {
+      if (/:focus-visible\b/.test(selector))
+        replacements.add(selectorKey(selector));
+    }
+  }
+  for (const { selectors, declarations, offset } of blocks) {
+    const removal = /(?<![\w-])outline\s*:\s*(?:none|0(?:px)?)(?![\w.])/.exec(
+      declarations,
+    );
+    if (!removal) continue;
+    if (
+      selectors
+        .split(",")
+        .some((selector) => !replacements.has(selectorKey(selector)))
+    ) {
+      add("focus-outline-removed", offset + removal.index);
     }
   }
 
@@ -192,11 +255,19 @@ export function scanText(text, extension) {
       /<meta[^>]*viewport[^>]*(?:user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0+)?(?![.\d]))[^>]*>/gi,
       "zoom-blocked",
     );
-    if (!/focus-visible/.test(source)) {
-      each(
-        /(?<![\w:-])(?:focus:)?outline-none(?![\w-])/g,
-        "focus-outline-removed",
-      );
+    for (const match of source.matchAll(
+      /(?<![\w:-])(?:focus:)?outline-none(?![\w-])/g,
+    )) {
+      const start = source.lastIndexOf("<", match.index);
+      const end = source.indexOf(">", match.index);
+      const local = start >= 0 && end >= 0 ? source.slice(start, end) : "";
+      if (
+        !/focus-visible:(?:outline(?:-[\w-]+)?|ring(?:-[\w-]+)?)(?![\w-])/.test(
+          local,
+        ) ||
+        /focus-visible:outline-none\b/.test(local)
+      )
+        add("focus-outline-removed", match.index);
     }
     motion ||=
       /<motion\.|<m\.|\.animate\(|(?<![\w-])(?:transition-(?:all|transform|\[)|animate-[a-z[])/.test(

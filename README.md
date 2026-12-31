@@ -113,7 +113,7 @@ transition-all (medium): Name the properties. This also animates layout and unin
 | `--json`   | Prints machine-readable results                         |
 | `--strict` | Exits with an error if anything is found, for use in CI |
 
-Results are leads to review, not verdicts. To skip a line, put `motion-audit-ignore` in a comment on it or just above it.
+Results are leads to review, not verdicts. The scanner is heuristic; it does not evaluate the full CSS cascade or device behavior. To skip a line, put `motion-audit-ignore` in a comment on it or just above it.
 
 ## How it is organized
 
@@ -151,7 +151,7 @@ skills/ui-motion-craft/
 
 ```sh
 node --test tests/*.test.mjs
-npx prettier@3 --check .
+npx prettier@3.9.6 --check .
 ```
 
 ## License

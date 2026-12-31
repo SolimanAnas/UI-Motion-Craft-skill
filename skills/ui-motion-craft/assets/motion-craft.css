@@ -360,8 +360,13 @@
     }
   }
   .mc-search .mc-search-field,
-  .mc-search[data-open] .mc-search-field {
+  .mc-search:dir(rtl) .mc-search-field,
+  .mc-search[data-open] .mc-search-field,
+  .mc-search[data-open]:dir(rtl) .mc-search-field {
     clip-path: none;
+    transition:
+      opacity var(--motion-fast) linear,
+      visibility 0s;
   }
   .mc-slider-bubble {
     rotate: none;
